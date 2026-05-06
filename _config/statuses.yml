@@ -2,6 +2,7 @@
 Name: page-status-statuses
 ---
 MoritzSauer\PageStatus\Service\StatusRegistry:
+  enabled: true
   default_status: created
   statuses:
     created:

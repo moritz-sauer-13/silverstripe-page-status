@@ -56,6 +56,10 @@ abstract class AbstractSetPageStatusBatchAction extends CMSBatchAction
 
     public function applicablePages($ids): array
     {
+        if (!StatusRegistry::singleton()->isEnabled()) {
+            return [];
+        }
+
         return $this->applicablePagesHelper($ids, 'canEdit');
     }
 }

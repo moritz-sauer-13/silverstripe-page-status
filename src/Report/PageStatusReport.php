@@ -13,6 +13,15 @@ use SilverStripe\Reports\Report;
 
 class PageStatusReport extends Report
 {
+    public function canView($member = null): bool
+    {
+        if (!StatusRegistry::singleton()->isEnabled()) {
+            return false;
+        }
+
+        return parent::canView($member);
+    }
+
     public function title(): string
     {
         return _t('MoritzSauer\\PageStatus.REPORT_TITLE', 'Pflegestatus der Seiten');

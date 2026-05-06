@@ -31,7 +31,12 @@ class PageStatusExtension extends Extension
         // Real public methods of this extension (SS stores them lowercased)
         $methods = array_map('strtolower', get_class_methods($this));
 
-        foreach (array_keys(StatusRegistry::singleton()->all()) as $key) {
+        $registry = StatusRegistry::singleton();
+        if (!$registry->isEnabled()) {
+            return $methods;
+        }
+
+        foreach (array_keys($registry->all()) as $key) {
             $methods[] = 'dosetpagestatus_' . strtolower($key);
         }
 
@@ -54,16 +59,25 @@ class PageStatusExtension extends Extension
 
     public function populateDefaults(): void
     {
+        $registry = StatusRegistry::singleton();
+        if (!$registry->isEnabled()) {
+            return;
+        }
+
         $owner = $this->getOwner();
         if (empty($owner->PageStatus)) {
-            $owner->PageStatus = StatusRegistry::singleton()->defaultKey();
+            $owner->PageStatus = $registry->defaultKey();
         }
     }
 
     public function updateStatusFlags(array &$flags): void
     {
-        $owner = $this->getOwner();
         $registry = StatusRegistry::singleton();
+        if (!$registry->isEnabled()) {
+            return;
+        }
+
+        $owner = $this->getOwner();
         $key = $owner->PageStatus ?: $registry->defaultKey();
 
         if (!$registry->exists($key)) {
@@ -78,8 +92,12 @@ class PageStatusExtension extends Extension
 
     public function updateCMSActions(FieldList $actions): void
     {
-        $owner = $this->getOwner();
         $registry = StatusRegistry::singleton();
+        if (!$registry->isEnabled()) {
+            return;
+        }
+
+        $owner = $this->getOwner();
         $currentKey = $owner->PageStatus ?: $registry->defaultKey();
 
         $actionLabel = sprintf(

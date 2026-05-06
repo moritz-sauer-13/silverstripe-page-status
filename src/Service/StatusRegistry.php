@@ -10,9 +10,16 @@ class StatusRegistry
     use Configurable;
     use Injectable;
 
+    private static bool $enabled = true;
+
     private static string $default_status = 'structure';
 
     private static array $statuses = [];
+
+    public function isEnabled(): bool
+    {
+        return (bool) ($this->config()->get('enabled') ?? true);
+    }
 
     public function all(): array
     {

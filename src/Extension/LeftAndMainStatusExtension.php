@@ -24,6 +24,10 @@ class LeftAndMainStatusExtension extends Extension
 
     public function onAfterInit(): void
     {
+        if (!StatusRegistry::singleton()->isEnabled()) {
+            return;
+        }
+
         Requirements::customCSS($this->buildAdminCSS(), 'page-status-admin');
     }
 
