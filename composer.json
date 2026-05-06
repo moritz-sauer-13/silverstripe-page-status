@@ -1,5 +1,5 @@
 {
-    "name": "moritzsauer/silverstripe-page-status",
+    "name": "moritz-sauer-13/silverstripe-page-status",
     "description": "Traffic light page completion status indicators for SilverStripe CMS editors",
     "type": "silverstripe-vendormodule",
     "license": "MIT",
