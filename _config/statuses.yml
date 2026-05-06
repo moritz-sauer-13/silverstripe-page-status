@@ -1,0 +1,18 @@
+---
+Name: page-status-statuses
+---
+MoritzSauer\PageStatus\Service\StatusRegistry:
+  default_status: created
+  statuses:
+    created:
+      color: '#dc3545'
+      text_color: '#ffffff'
+      sort: 10
+    progress:
+      color: '#ffc107'
+      text_color: '#212529'
+      sort: 20
+    done:
+      color: '#28a745'
+      text_color: '#ffffff'
+      sort: 30

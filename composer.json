@@ -1,0 +1,15 @@
+{
+    "name": "moritzsauer/silverstripe-page-status",
+    "description": "Traffic light page completion status indicators for SilverStripe CMS editors",
+    "type": "silverstripe-vendormodule",
+    "license": "MIT",
+    "require": {
+        "silverstripe/cms": "^6",
+        "lekoala/silverstripe-cms-actions": "*"
+    },
+    "autoload": {
+        "psr-4": {
+            "MoritzSauer\\PageStatus\\": "src/"
+        }
+    }
+}

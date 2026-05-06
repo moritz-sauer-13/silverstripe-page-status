@@ -1,0 +1,10 @@
+---
+Name: page-status-extensions
+---
+SilverStripe\CMS\Model\SiteTree:
+  extensions:
+    - MoritzSauer\PageStatus\Extension\PageStatusExtension
+
+SilverStripe\Admin\LeftAndMain:
+  extensions:
+    - MoritzSauer\PageStatus\Extension\LeftAndMainStatusExtension
